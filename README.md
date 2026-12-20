@@ -1,3 +1,39 @@
+# Celestial 电子元件库 · 中文导航
+
+**先按用途找文件。** 画原理图从 symbols 开始，画板再找 footprints。只需要几种器件时，点进下表索引，打开目标文件后用 Download raw file 单独下载。
+
+| 原目录 | 中文分类 | 用在哪里 | 大小 |
+|---|---|---|---:|
+| [symbols](./symbols) | [原理图符号索引](./symbols-CN.md) | 按电路功能或芯片系列找 SchLib，查看引脚号和引脚名称。 | 67.0 MiB |
+| [footprints](./footprints) | [PCB 封装索引](./footprints-CN.md) | 按封装外形、连接器厂商或元件类型找 PcbLib，查看焊盘、孔径和边界。 | 647.5 MiB |
+| [STEP](./STEP) | [三维模型索引](./STEP-CN.md) | 用于装配、高度和干涉检查。只画原理图时可以跳过。 | 1693.5 MiB |
+| [images](./images) | [预览图片索引](./images-CN.md) | 用于浏览符号和焊盘外观。图片不能作为 AD 元件库安装，覆盖范围也有限。 | 39.3 MiB |
+| [BOM](./BOM) | [BOM-DB Library Template.xlsx](./BOM/BOM-DB%20Library%20Template.xlsx) | 输出物料清单时参考的 Excel 模板。 | 14 KiB |
+| [Templates](./Templates) | [Footprint Defaults.PCBLIB](./Templates/Footprint%20Defaults.PCBLIB) | 制作自定义封装时参考默认设置。 | 106 KiB |
+
+文件大小按当前 Git 树中的未压缩文件计算，统计不含本次添加的说明。文件数与器件型号数不同。 **节省空间**时可先跳过 STEP 和 images。仅 [Resistor TH Axial](./STEP/Resistor%20TH%20Axial) 一项就约占 621.5 MiB，主要是不同规格的轴向直插电阻模型。
+
+### 按电路找库
+
+| 设计任务 | 符号从哪里找 | PCB 侧怎么选 |
+|---|---|---|
+| STM32F103C8T6 最小系统 | [SCH - MCU - STM32 - ST MICROELECTRONICS STM32F103C(8-B)TX LQFP48.SchLib](./symbols/MCU%20-%20STM32/SCH%20-%20MCU%20-%20STM32%20-%20ST%20MICROELECTRONICS%20STM32F103C%288-B%29TX%20LQFP48.SchLib)，也有 [ARM Cortex](./symbols/ARM%20Cortex) 下的通用 48 脚符号 | 同时查 [Leaded - LQFP](./footprints/Leaded%20-%20LQFP) 和 [Leadless - LQFP](./footprints/Leadless%20-%20LQFP)。后者沿用原目录名。按封装图核对脚距、本体和 1 脚位置。 |
+| 降压电源 | [Power - Switchmode](./symbols/Power%20-%20Switchmode)、[Passives](./symbols/Passives) | [Power Inductors](./footprints/Power%20Inductors) 放功率电感，[Capacitor - MLCC](./footprints/Capacitor%20-%20MLCC) 放陶瓷电容。 |
+| 采样与信号调理 | [ADC](./symbols/ADC)、[Opamp](./symbols/Opamp)、[Power - Voltage References](./symbols/Power%20-%20Voltage%20References) | 按料号后缀确认封装，再查 [Leaded - SOIC](./footprints/Leaded%20-%20SOIC)、[Leadless - QFN](./footprints/Leadless%20-%20QFN) 等。 |
+| USB 接口 | [Interface - USB](./symbols/Interface%20-%20USB) 找接口芯片，[Connectors](./symbols/Connectors) 找连接器符号 | [Connector - USB](./footprints/Connector%20-%20USB) 按插座料号核对固定脚、板边和开槽。 |
+
+### 本地使用与数据库使用
+
+- **只取几个元件**　在 AD 的 Components 面板打开 File-based Libraries Preferences，选择 Install，添加下载的库文件。不同版本的菜单位置可能不同。放置符号后检查 Models 中关联的 Footprint，核对引脚号与焊盘号、1 脚方向和实际尺寸。 部分符号依靠数据库匹配封装，单独打开时可能需要手动关联。
+- **按订货型号查参数**　按[上游配置说明](https://altiumlibrary.com/GetStarted/ConfigureAltium)设置数据库连接，再使用 [Altium Database Library V2.DbLib](./Altium%20Database%20Library%20V2.DbLib)。GitHub 副本只包含库文件与配置，完整的器件参数和配对关系依赖上游云数据库。
+- **维护库工程**　[Altium Library.DsnWrk](./Altium%20Library.DsnWrk) 是工作区，[Altium Database Library V2.LibPkg](./Altium%20Database%20Library%20V2.LibPkg) 和 [Celestial Library.LibPkg](./Celestial%20Library.LibPkg) 是库工程。只放置器件时可以跳过这三个文件。
+
+**其他 AD 库**　[ChilaBoard · 按型号查库](https://github.com/lixiaobai0918/AD-chilaboard-Library) · [国内合集 · STM32 与 ESP](https://github.com/lixiaobai0918/AD-Hyf338-Library) · [社区库 · Net Tie 与独立库](https://github.com/lixiaobai0918/AD-Altium-Designer-addons-Library)
+
+---
+
+## 上游原始说明
+
 
 ![Library Component Count](https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fportal.altiumlibrary.com%2Fapi%2Fdata%2FComponentCount%2FComponents) ![Built for Altium](https://img.shields.io/badge/platform-altium-yellow?style=for-the-badge) [![Website](https://img.shields.io/website?down_color=lightgrey&down_message=offline&label=website&style=for-the-badge&up_color=green&up_message=online&url=https%3A%2F%2Faltiumlibrary.com)](https://altiumlibrary.com) [![Portal](https://img.shields.io/website?down_color=lightgrey&down_message=offline&label=portal&style=for-the-badge&up_color=green&up_message=online&url=https%3A%2F%2Fportal.altiumlibrary.com)](https://portal.altiumlibrary.com)
 
